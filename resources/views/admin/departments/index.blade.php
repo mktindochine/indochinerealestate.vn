@@ -27,8 +27,7 @@
                                 <tr>
                                     <th></th>
                                     <th>Name</th>
-                                    <th>Slug</th>
-                                    <th>View</th>
+                                    <th>Code</th>
                                     <th>User</th>
                                     <th>date</th>
                                     <th></th>
@@ -56,17 +55,21 @@
                     <tr id="menu" style="border-bottom: 1px solid #f3f6f9;">
                         <input type="hidden" name="id" id="id" value="{{$val->id}}" >
                         <td>{!! isset($val->img) ? '<img data-action="zoom" src="data/menu/'.$val->img.'" class="thumbnail-img align-self-end" alt="">' : '' !!}</td>
-                        <td><a href="{{route('departments.edit', $val)}}">{{$str}}{{$val->name}}</a></td>
-                        <td>{{$val->slug}}</td>
-                        <td><input type="text" id="menu_view" value="{{$val->view}}" name="" class="form-control cat_view"></td>
+                        <td><a href="{{ route('departments.duplicate', $val->id) }}" class="mr-3" title="Nhân bản"><i class="fas fa-copy" aria-hidden="true"></i></a> <a href="{{route('departments.edit', $val)}}">{{$str}}{{$val->name}}</a> </td>
+                        <td>{{$val->code}}</td>
                         <td>{{$val->user->name}}</td>
                         <td class="date">{{date('d/m/Y',strtotime($val->created_at))}} <sup title="Sửa lần cuối: {{date('d/m/Y',strtotime($val->updated_at))}}"><i class="fa fa-question-circle-o" aria-hidden="true"></i></sup> </td>
                         <td style="display: flex;">
+                            
                             <a href="{{ route('departments.edit', $val) }}" class="mr-3"><i class="fas fa-edit" aria-hidden="true"></i></a>
-                            <form action="{{route('menu.destroy', [$val->id])}}" method="POST">
-                              @method('DELETE')
-                              @csrf
-                              <button class="button_none" onclick="return confirm('Bạn muốn xóa bản ghi ?')"><i class="fas fa-trash-alt"></i></button>
+                            <form action="{{ route('departments.destroy', $val) }}"
+                                  method="POST"
+                                  style="display:inline-block">
+                                @csrf
+                                @method('DELETE')
+                                <button onclick="return confirm('Bạn chắc chắn?')" class="button_none">
+                                    <i class="fas fa-trash-alt"></i>
+                                </button>
                             </form>
                         </td>
                     </tr>
