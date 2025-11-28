@@ -17,7 +17,7 @@
             </a>
         </li>
         <li class="nav-item mobile-hide mr-2">
-            <button onclick="window.open('{{ url($data->category->slug . '/' . $data->slug) }}', '_blank');" type="reset" class="btn-info btn"><i class="fas fa-eye"></i> View </button>
+            <button onclick="window.open('{{ url($data->category?->slug . '/' . $data->slug) }}', '_blank');" type="reset" class="btn-info btn"><i class="fas fa-eye"></i> View </button>
         </li>
         <li class="nav-item mobile-hide">
             <button type="reset" class="btn-danger btn"><i class="fas fa-sync"></i> Làm mới</button>
