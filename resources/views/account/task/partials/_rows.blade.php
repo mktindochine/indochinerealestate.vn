@@ -253,6 +253,6 @@
 
 @empty
   <tr>
-    <td colspan="12" class="text-center text-muted py-4">Không có dữ liệu phù hợp</td>
+    <td colspan="16" class="text-center text-muted py-4">Không có dữ liệu phù hợp</td>
   </tr>
 @endforelse
