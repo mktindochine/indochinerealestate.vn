@@ -126,17 +126,27 @@ class SsoController extends Controller
             }
         }
 
+        if (empty(config('services.google.client_id')) || empty(config('services.google.client_secret'))) {
+            return redirect()->route('sso.login')
+                ->withErrors(['identifier' => 'Chưa cấu hình Google Client ID / Secret trong trang Cấu hình Admin.']);
+        }
+
         return Socialite::driver('google')
-            ->redirectUrl(url('/auth/google/callback'))
+            ->redirectUrl($this->resolveGoogleRedirectUrl())
             ->with(['prompt' => 'select_account'])
             ->redirect();
     }
 
     public function handleGoogleCallback()
     {
+        if (empty(config('services.google.client_id')) || empty(config('services.google.client_secret'))) {
+            return redirect()->route('sso.login')
+                ->withErrors(['identifier' => 'Chưa cấu hình Google Client ID / Secret trong trang Cấu hình Admin.']);
+        }
+
         try {
             $googleUser = Socialite::driver('google')
-                ->redirectUrl(url('/auth/google/callback'))
+                ->redirectUrl($this->resolveGoogleRedirectUrl())
                 ->user();
         } catch (Throwable $e) {
             return redirect()->route('sso.login')
@@ -527,5 +537,17 @@ class SsoController extends Controller
 
         $url = $this->ssoService->buildSignedCallbackUrl($appConfig, $profile, $hccUser);
         return redirect()->away($url);
+    }
+
+    private function resolveGoogleRedirectUrl(): string
+    {
+        $redirect = trim((string) config('services.google.redirect', '/auth/google/callback'));
+        if ($redirect === '') {
+            $redirect = '/auth/google/callback';
+        }
+        if (Str::startsWith($redirect, ['http://', 'https://'])) {
+            return $redirect;
+        }
+        return url($redirect);
     }
 }

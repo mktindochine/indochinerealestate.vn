@@ -70,3 +70,49 @@ if (!function_exists('switch_locale_url')) {
         return locale_url(implode('/', $segments), $targetLocale) . $suffix;
     }
 }
+
+if (!function_exists('site_setting')) {
+    /**
+     * Lấy cấu hình website & mã khóa API từ Admin Cấu hình (bảng settings, id = 1).
+     * Ví dụ: site_setting('mapbox_token'), site_setting('google_client_id'), site_setting('google_client_secret')
+     */
+    function site_setting(?string $key = null, mixed $default = null): mixed
+    {
+        static $cachedSetting = false;
+
+        if ($cachedSetting === false) {
+            try {
+                $cachedSetting = \App\Models\Setting::with('translations')->find(1);
+            } catch (\Throwable $e) {
+                $cachedSetting = null;
+            }
+        }
+
+        if ($key === null) {
+            return $cachedSetting;
+        }
+
+        if ($cachedSetting) {
+            $val = $cachedSetting->{$key} ?? null;
+            if ($val !== null && $val !== '') {
+                return $val;
+            }
+        }
+
+        $configFallbacks = [
+            'mapbox_token' => 'services.mapbox.token',
+            'google_client_id' => 'services.google.client_id',
+            'google_client_secret' => 'services.google.client_secret',
+            'google_redirect' => 'services.google.redirect',
+        ];
+
+        if (isset($configFallbacks[$key])) {
+            $cfgVal = config($configFallbacks[$key]);
+            if ($cfgVal !== null && $cfgVal !== '') {
+                return $cfgVal;
+            }
+        }
+
+        return $default;
+    }
+}

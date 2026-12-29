@@ -20,18 +20,39 @@ class AppServiceProvider extends ServiceProvider
     {
         Paginator::useBootstrapFive();
 
+        $setting = null;
         try {
             DB::statement("SET time_zone = '+07:00'");
+            $setting = Setting::with('translations')->find(1);
+
+            if ($setting) {
+                $overrides = [];
+                if (!empty($setting->google_client_id)) {
+                    $overrides['services.google.client_id'] = $setting->google_client_id;
+                }
+                if (!empty($setting->google_client_secret)) {
+                    $overrides['services.google.client_secret'] = $setting->google_client_secret;
+                }
+                if (!empty($setting->google_redirect)) {
+                    $overrides['services.google.redirect'] = $setting->google_redirect;
+                }
+                if (!empty($setting->mapbox_token)) {
+                    $overrides['services.mapbox.token'] = $setting->mapbox_token;
+                }
+                if (!empty($overrides)) {
+                    config($overrides);
+                }
+            }
         } catch (\Throwable $e) {
             // Skip if DB not ready during artisan package discovery
         }
 
-        View::composer(['layout.*', 'pages.*'], function ($view) {
-            $setting = Setting::with('translations')->find(1);
+        View::composer(['layout.*', 'pages.*'], function ($view) use ($setting) {
+            $resolvedSetting = $setting ?: Setting::with('translations')->find(1);
             $menu = Menu::with('translations')->orderBy('view', 'asc')->get();
 
             $view->with([
-                'setting' => $setting,
+                'setting' => $resolvedSetting,
                 'menu' => $menu,
             ]);
         });

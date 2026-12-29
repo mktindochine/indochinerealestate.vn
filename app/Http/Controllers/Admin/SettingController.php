@@ -13,12 +13,14 @@ class SettingController extends Controller
 
     public function index()
     {
+        Setting::ensureApiKeyColumns();
         $item = Setting::with('translations')->findOrFail(1);
         return view('admin.settings.index', compact('item'));
     }
 
     public function update(Request $request)
     {
+        Setting::ensureApiKeyColumns();
         $setting = Setting::findOrFail(1);
         $this->syncTranslations($setting, $request, ['name', 'address', 'title', 'description', 'footer', 'header']);
 
@@ -27,7 +29,14 @@ class SettingController extends Controller
         $setting->email = $request->input('email');
         $setting->facebook = $request->input('facebook');
         $setting->youtube = $request->input('youtube');
-        $setting->maps = $request->input('maps');
+        if ($request->has('maps')) {
+            $setting->maps = $request->input('maps');
+        }
+
+        $setting->mapbox_token = $this->nullIfEmpty($request->input('mapbox_token'));
+        $setting->google_client_id = $this->nullIfEmpty($request->input('google_client_id'));
+        $setting->google_client_secret = $this->nullIfEmpty($request->input('google_client_secret'));
+        $setting->google_redirect = $this->nullIfEmpty($request->input('google_redirect'));
 
         if ($request->hasFile('img')) {
             $setting->img = $this->uploadImage($request->file('img'), 'data/images');
@@ -38,6 +47,12 @@ class SettingController extends Controller
 
         $setting->save();
 
-        return redirect()->route('admin.settings.index')->with('success', 'Đã lưu cấu hình website!');
+        return redirect()->route('admin.settings.index')->with('success', 'Đã lưu cấu hình website & mã khóa API!');
+    }
+
+    private function nullIfEmpty(?string $value): ?string
+    {
+        $trimmed = trim((string) $value);
+        return $trimmed === '' ? null : $trimmed;
     }
 }
