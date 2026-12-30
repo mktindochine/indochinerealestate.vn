@@ -1185,6 +1185,30 @@ class SsoAuthService
         return $payload;
     }
 
+    /**
+     * True only for a verified staff sign-in: SSO session, valid 30-day cookie, or active CMS user.
+     * Accounts still on the default password count as signed out until setup is finished.
+     */
+    public function isStaffSignedIn(): bool
+    {
+        if (session('sso_force_setup')) {
+            return false;
+        }
+
+        if (session()->has('sso_employee_code')) {
+            return true;
+        }
+
+        $token = request()->cookie('sso_remember');
+        if (is_string($token) && $this->verifyRememberToken($token)) {
+            return true;
+        }
+
+        $user = \Illuminate\Support\Facades\Auth::user();
+
+        return $user !== null && $user->status === 'active';
+    }
+
     public function makeRememberToken(string $employeeCode, ?int $hccUserId = null): string
     {
         $payload = [

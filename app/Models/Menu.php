@@ -24,17 +24,22 @@ class Menu extends Model implements TranslatableContract
     /**
      * "3D dự án" menu, defined in code (not in the CMS database).
      * The 3D pages live on the separate sales site. To change a link, edit it here.
+     * Signed-in staff get the internal (sale) version, everyone else the customer one.
      */
-    public static function withProjects3d(Collection $menu): Collection
+    public static function withProjects3d(Collection $menu, bool $isStaff = false): Collection
     {
         // Already in the CMS menu: don't show it twice
         if ($menu->contains(fn ($m) => optional($m->translate('vi'))->name === '3D dự án')) {
             return $menu;
         }
 
-        // ?khach=1 opens the customer version; that page has vi/en/zh only
-        $winCity = 'https://sales.indochinerealestate.vn/ban-do-3d/the-win-city/?khach=1';
-        $kingPark = 'https://sales.indochinerealestate.vn/public/ban-do-3d/3/';
+        // ?khach=1 opens the customer version of both pages
+        $winCityPage = 'https://sales.indochinerealestate.vn/ban-do-3d/the-win-city/';
+        $kingParkPage = 'https://sales.indochinerealestate.vn/public/ban-do-3d/3/';
+
+        // The Win City page has vi/en/zh only
+        $winCity = $winCityPage . ($isStaff ? '?ngu=' : '?khach=1&ngu=');
+        $kingPark = $kingParkPage . ($isStaff ? '' : '?khach=1');
 
         $parent = self::staticItem(-1, 0, [
             'vi' => ['3D dự án', '#'],
@@ -46,11 +51,11 @@ class Menu extends Model implements TranslatableContract
 
         $children = [
             self::staticItem(-2, -1, [
-                'vi' => ['The Win City', $winCity],
-                'en' => ['The Win City', $winCity . '&ngu=en'],
-                'zh' => ['The Win City', $winCity . '&ngu=zh'],
-                'ko' => ['The Win City', $winCity . '&ngu=en'],
-                'ja' => ['The Win City', $winCity . '&ngu=en'],
+                'vi' => ['The Win City', $winCity . 'vi'],
+                'en' => ['The Win City', $winCity . 'en'],
+                'zh' => ['The Win City', $winCity . 'zh'],
+                'ko' => ['The Win City', $winCity . 'en'],
+                'ja' => ['The Win City', $winCity . 'en'],
             ]),
             self::staticItem(-3, -1, array_fill_keys(
                 ['vi', 'en', 'zh', 'ko', 'ja'],
