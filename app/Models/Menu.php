@@ -33,13 +33,16 @@ class Menu extends Model implements TranslatableContract
             return $menu;
         }
 
-        // ?khach=1 opens the customer version of both pages
-        $winCityPage = 'https://sales.indochinerealestate.vn/ban-do-3d/the-win-city/';
-        $kingParkPage = 'https://sales.indochinerealestate.vn/public/ban-do-3d/3/';
+        // Customer links, exactly as provided
+        $winCityGuest = 'https://sales.indochinerealestate.vn/ban-do-3d/the-win-city/?khach=1#khach';
+        $kingParkGuest = 'https://sales.indochinerealestate.vn/ban-do-3d/3/?khach=1';
 
-        // The Win City page has vi/en/zh only
-        $winCity = $winCityPage . ($isStaff ? '?ngu=' : '?khach=1&ngu=');
-        $kingPark = $kingParkPage . ($isStaff ? '' : '?khach=1');
+        // Internal (sale) links; The Win City page has vi/en/zh only
+        $winCityStaff = 'https://sales.indochinerealestate.vn/ban-do-3d/the-win-city/?ngu=';
+        $kingParkStaff = 'https://sales.indochinerealestate.vn/public/ban-do-3d/3/';
+
+        $winCity = fn (string $lang) => $isStaff ? $winCityStaff . $lang : $winCityGuest;
+        $kingPark = $isStaff ? $kingParkStaff : $kingParkGuest;
 
         $parent = self::staticItem(-1, 0, [
             'vi' => ['3D dự án', '#'],
@@ -51,11 +54,11 @@ class Menu extends Model implements TranslatableContract
 
         $children = [
             self::staticItem(-2, -1, [
-                'vi' => ['The Win City', $winCity . 'vi'],
-                'en' => ['The Win City', $winCity . 'en'],
-                'zh' => ['The Win City', $winCity . 'zh'],
-                'ko' => ['The Win City', $winCity . 'en'],
-                'ja' => ['The Win City', $winCity . 'en'],
+                'vi' => ['The Win City', $winCity('vi')],
+                'en' => ['The Win City', $winCity('en')],
+                'zh' => ['The Win City', $winCity('zh')],
+                'ko' => ['The Win City', $winCity('en')],
+                'ja' => ['The Win City', $winCity('en')],
             ]),
             self::staticItem(-3, -1, array_fill_keys(
                 ['vi', 'en', 'zh', 'ko', 'ja'],
