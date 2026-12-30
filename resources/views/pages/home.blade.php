@@ -23,6 +23,24 @@
     $imgSrc = function (?string $file) use ($imgExists): string {
         return $imgExists($file) ? 'data/images/' . $file : 'data/no_image.jpg';
     };
+    $excerpt = function (?string $text, int $maxChars = 140): string {
+        $clean = html_entity_decode(strip_tags((string) $text), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $clean = trim(preg_replace('/\s+/u', ' ', $clean));
+        if ($clean === '') {
+            return '';
+        }
+        if (mb_strlen($clean, 'UTF-8') <= $maxChars) {
+            return $clean;
+        }
+        $cut = mb_substr($clean, 0, $maxChars, 'UTF-8');
+        $lastSpace = mb_strrpos($cut, ' ', 0, 'UTF-8');
+        if ($lastSpace !== false && $lastSpace > 0) {
+            $cut = mb_substr($cut, 0, $lastSpace, 'UTF-8');
+        }
+        $cut = rtrim($cut, " \t\n\r\0\x0B,;:.-\x{2013}\x{2014}(\"'“‘");
+        return $cut . '…';
+    };
+
     $formatPrice = function ($p): string {
         $price = is_numeric($p->price) ? (float) $p->price : 0;
         $priceMax = is_numeric($p->price_max) ? (float) $p->price_max : 0;
@@ -67,7 +85,7 @@
             'badge' => $p->monopoly ? __('site.monopoly') : ($p->new_product ? __('site.new_launch') : ($p->Category?->name ?? 'Dự án nổi bật')),
             'loc' => trim($p->Province?->name ?? 'Việt Nam'),
             'title' => $p->name ?: 'Indochine Real Estate',
-            'desc' => \Illuminate\Support\Str::limit(trim(strip_tags((string) $p->detail)), 130) ?: __('site.featured_projects_desc'),
+            'desc' => $excerpt($p->detail, 160) ?: __('site.featured_projects_desc'),
             'img' => $imgSrc($p->img),
             'url' => locale_url(($p->Category?->slug ?? 'du-an') . '/' . $p->slug),
             'price' => $formatPrice($p),
@@ -79,7 +97,7 @@
             'badge' => $p->monopoly ? __('site.monopoly') : ($p->new_product ? __('site.new_launch') : ($p->Category?->name ?? 'Dự án nổi bật')),
             'loc' => trim($p->Province?->name ?? 'Việt Nam'),
             'title' => $p->name ?: 'Indochine Real Estate',
-            'desc' => \Illuminate\Support\Str::limit(trim(strip_tags((string) $p->detail)), 130) ?: __('site.featured_projects_desc'),
+            'desc' => $excerpt($p->detail, 160) ?: __('site.featured_projects_desc'),
             'img' => $imgSrc($p->img),
             'url' => locale_url(($p->Category?->slug ?? 'du-an') . '/' . $p->slug),
             'price' => $formatPrice($p),
@@ -340,7 +358,7 @@
                     <div class="gh-bento-overlay">
                         <h3 class="gh-bento-title">{{ $bp->name }}</h3>
                         @if($idx === 0)
-                            <p class="gh-bento-desc">{{ \Illuminate\Support\Str::limit(trim(strip_tags((string) $bp->detail)), 140) ?: 'Dự án được phân phối trọng điểm bởi Indochine Real Estate.' }}</p>
+                            <p class="gh-bento-desc">{{ $excerpt($bp->detail, 220) ?: 'Dự án được phân phối trọng điểm bởi Indochine Real Estate.' }}</p>
                         @endif
                         <div class="gh-bento-meta">
                             <span class="gh-bento-price">{{ $formatPrice($bp) }}</span>
@@ -540,7 +558,7 @@
                         @endif
                         <h3 class="gh-news-title">{{ $n->name }}</h3>
                         @if($isFeat || $isWide)
-                            <p class="gh-news-excerpt">{{ \Illuminate\Support\Str::limit(trim(strip_tags((string) $n->detail)), 140) }}</p>
+                            <p class="gh-news-excerpt">{{ $excerpt($n->detail, 200) }}</p>
                         @endif
                     </div>
                 </a>
