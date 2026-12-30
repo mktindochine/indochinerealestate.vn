@@ -30,7 +30,7 @@
         @foreach($topMenu as $val)
             @php $subs = $menu->where('parent', $val->id); @endphp
             <li>
-                <a href="{{ locale_url($val->slug) }}">
+                <a {{ menu_link_attrs($val->slug) }}>
                     <span>{{ $val->name }}</span>
                     @if($subs->count() > 0)
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
@@ -39,7 +39,7 @@
                 @if($subs->count() > 0)
                     <ul class="gh-nav-dropdown">
                         @foreach($subs as $sub)
-                            <li><a href="{{ locale_url($sub->slug) }}">{{ $sub->name }}</a></li>
+                            <li><a {{ menu_link_attrs($sub->slug) }}>{{ $sub->name }}</a></li>
                         @endforeach
                     </ul>
                 @endif
@@ -128,11 +128,11 @@
         @foreach($topMenu as $val)
             @php $subs = $menu->where('parent', $val->id); @endphp
             <li>
-                <a href="{{ locale_url($val->slug) }}">{{ $val->name }}</a>
+                <a {{ menu_link_attrs($val->slug) }}>{{ $val->name }}</a>
                 @if($subs->count() > 0)
                     <ul class="gh-drawer-sub">
                         @foreach($subs as $sub)
-                            <li><a href="{{ locale_url($sub->slug) }}">{{ $sub->name }}</a></li>
+                            <li><a {{ menu_link_attrs($sub->slug) }}>{{ $sub->name }}</a></li>
                         @endforeach
                     </ul>
                 @endif
@@ -166,23 +166,23 @@
                 </li>
                 @foreach($menu as $key => $val)
                     @if($val->parent == 0)
-                        @if($key==2)
+                        @if(strtolower(trim((string) $val->slug)) === 'logo')
                         <li class="logo">
                             <a class="navbar-brand" href="{{ locale_url('/') }}"><img src="data/images/{{$setting->img}}" alt="" class="mw-100"></a>
                         </li>
                         @else
                             @if(count($menu->where('parent', $val->id)) == 0)
                             <li class="nav-item">
-                                <a class="nav-link" href="{{ locale_url($val->slug) }}">{{$val->name}}</a>
+                                <a class="nav-link" {{ menu_link_attrs($val->slug) }}>{{$val->name}}</a>
                             </li>
                             @else
                             <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle" href="{{ locale_url($val->slug) }}" data-bs-toggle="dropdown" onclick="myFunctLink(this)">{{$val->name}}</a>
+                                <a class="nav-link dropdown-toggle" {{ menu_link_attrs($val->slug) }} data-bs-toggle="dropdown" @if(trim((string) $val->slug) !== '#') onclick="myFunctLink(this)" @endif>{{$val->name}}</a>
                                 <a class="expand dropdown-toggle d-lg-none" href="#" data-bs-toggle="dropdown"></a>
                                 <div class="dropdown-menu">
                                     <ul>
                                         @foreach($menu->where('parent', $val->id) as $sub)
-                                        <li><a href="{{ locale_url($sub->slug) }}" class="submenu-link"><i class="icon-next me-2"></i>{{$sub->name}}</a></li>
+                                        <li><a {{ menu_link_attrs($sub->slug) }} class="submenu-link"><i class="icon-next me-2"></i>{{$sub->name}}</a></li>
                                         @endforeach
                                     </ul>
                                 </div>

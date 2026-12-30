@@ -43,7 +43,7 @@
     <link href="assets/css/swiper-bundle.min.css" rel="stylesheet">
     <link href="assets/css/fonts.css" rel="stylesheet">
     <link href="assets/css/common.css" rel="stylesheet">
-    <link href="assets/css/header.css" rel="stylesheet">
+    <link href="assets/css/header.css?v=31" rel="stylesheet">
     <link href="assets/css/footer.css" rel="stylesheet">
     <link href="assets/css/sort.css" rel="stylesheet">
     <link href="assets/css/card.css" rel="stylesheet">
