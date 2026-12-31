@@ -254,6 +254,7 @@ class PostController extends Controller
         $post->wc_max = $request->input('wc_max');
         $post->total_product = $request->input('total_product');
         $post->maps = $request->input('maps');
+        $post->link_3d = $request->input('link_3d');
         $post->monopoly = $request->has('monopoly') ? '1' : '0';
         $post->for_sale = $request->has('for_sale') ? '1' : '0';
         $post->new_product = $request->has('new_product') ? '1' : '0';
@@ -320,6 +321,7 @@ class PostController extends Controller
         $post->wc_max = $request->input('wc_max');
         $post->total_product = $request->input('total_product');
         $post->maps = $request->input('maps');
+        $post->link_3d = $request->input('link_3d');
         $post->monopoly = $request->has('monopoly') ? '1' : '0';
         $post->for_sale = $request->has('for_sale') ? '1' : '0';
         $post->new_product = $request->has('new_product') ? '1' : '0';

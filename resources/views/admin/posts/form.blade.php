@@ -775,6 +775,10 @@
                         <label class="form-label small fw-semibold">Google Maps URL</label>
                         <input type="text" name="maps" value="{{ $item->maps }}" class="form-control form-control-sm">
                     </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Link 3D dự án</label>
+                        <input type="text" name="link_3d" value="{{ $item->link_3d }}" class="form-control form-control-sm" placeholder="https://...">
+                    </div>
                 @endif
 
                 <div class="mb-4">

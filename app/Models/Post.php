@@ -20,6 +20,7 @@ class Post extends Model implements TranslatableContract
         'category_id',
         'lat',
         'lng',
+        'link_3d',
     ];
 
     public $timestamps = true;
