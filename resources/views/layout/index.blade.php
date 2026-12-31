@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="{{ current_locale() }}">
 <head>
     <!-- seo -->
@@ -44,6 +44,10 @@
     <link href="assets/css/fonts.css" rel="stylesheet">
     <link href="assets/css/common.css" rel="stylesheet">
     <link href="assets/css/header.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800&display=swap" rel="stylesheet">
+    <link href="assets/css/header-gh.css?v=7" rel="stylesheet">
     <link href="assets/css/footer.css" rel="stylesheet">
     <link href="assets/css/sort.css" rel="stylesheet">
     <link href="assets/css/card.css" rel="stylesheet">
@@ -87,6 +91,14 @@
     
     <script src="http://ajax.aspnetcdn.com/ajax/jquery.validate/1.9/jquery.validate.min.js" type="text/javascript"></script>
     <script src="assets/js/validate.js"></script>
+    
+        <script>
+    (function(){var n=document.getElementById('ghNav');if(n){var f=function(){n.classList.toggle('scrolled',(window.scrollY||0)>40)};window.addEventListener('scroll',f,{passive:true});f();}
+    var d=document.getElementById('ghDrawer'),b=document.getElementById('ghDrawerBackdrop'),o=document.getElementById('ghMobileOpen'),c=document.getElementById('ghMobileClose');
+    var t=function(x){if(!d||!b)return;d.classList.toggle('open',x);b.classList.toggle('open',x);d.setAttribute('aria-hidden',x?'false':'true');document.body.style.overflow=x?'hidden':'';};
+    if(o)o.addEventListener('click',function(){t(true)});if(c)c.addEventListener('click',function(){t(false)});if(b)b.addEventListener('click',function(){t(false)});})();
+    </script>
+
     
     @yield('js')
 

@@ -1,0 +1,435 @@
+/* Shared GH header (all pages). Generated from home-gh.css header block. */
+.gh-nav, .gh-drawer, .gh-drawer-backdrop {
+    --d0: #0e1d3f;
+    --d1: #13224a;
+    --d2: #1b2c5d;
+    --nga: #ede6da;
+    --v: #d4a63a;
+    --gold-dark: #7d4f1a;
+    --gold-bright: #fcdf00;
+    --gold-grad: linear-gradient(110deg, #9a6820 0%, #d4a63a 48%, #f5d845 100%);
+    --gold-grad-hover: linear-gradient(110deg, #b87e28 0%, #e8c34c 48%, #fcdf00 100%);
+    --v2: #f7df65;
+    --amber: #7d4f1a;
+    --amber-dark: #7d4f1a;
+    --ink: #f3eee5;
+    --mut: #b9bfcc;
+    --toi: #1c1206;
+    --line: rgba(212, 166, 58, 0.22);
+    --line-light: rgba(255, 255, 255, 0.14);
+    --h: "SVN-Gotham", "SVN_GOTHAM", "Montserrat", system-ui, -apple-system, sans-serif;
+    --b: "SVN-Gotham", "SVN_GOTHAM", "Montserrat", system-ui, -apple-system, sans-serif;
+    --px: max(20px, 4vw);
+    --maxw: 1520px;
+}
+:where(.gh-nav a, .gh-drawer a) { color: inherit; text-decoration: none; }
+.gh-nav, .gh-drawer { color: var(--ink); }
+.gh-nav svg, .gh-drawer svg { flex-shrink: 0; max-width: none; }
+.gh-nav .gh-nav-dropdown li.active > a { color: var(--v); }
+.gh-nav, .gh-drawer { font-family: var(--b); line-height: 1.62; }
+.gh-container { width:100%; max-width: var(--maxw, 1520px); margin: 0 auto; padding: 0 var(--px, 4vw); }
+
+/* ---------- Header (gh-nav) ---------- */
+.gh-nav {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 9990;
+    height: 96px;
+    padding: 0 var(--px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: linear-gradient(180deg, rgba(14, 29, 63, 0.78) 0%, rgba(14, 29, 63, 0.28) 65%, rgba(14, 29, 63, 0) 100%);
+    transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    border-bottom: 1px solid transparent;
+}
+
+.gh-nav.scrolled {
+    height: 76px;
+    background: rgba(14, 29, 63, 0.92);
+    backdrop-filter: blur(14px);
+    border-bottom-color: var(--line);
+    box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+}
+
+.gh-nav-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.gh-nav-logo-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    padding: 4px 10px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(212, 166, 58, 0.35);
+    transform-origin: left center;
+    will-change: transform;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gh-nav-logo-box img {
+    height: 68px;
+    image-rendering: -webkit-optimize-contrast;
+    width: auto;
+    display: block;
+}
+
+.gh-nav.scrolled .gh-nav-logo-box {
+    transform: scale(0.78);
+}
+
+.gh-nav-menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(14px, 1.8vw, 28px);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.gh-nav-menu > li {
+    position: relative;
+}
+
+.gh-nav-menu > li > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: rgba(243, 238, 229, 0.9);
+    padding: 10px 0;
+    position: relative;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+}
+
+.gh-nav-menu > li > a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 2px;
+    height: 2px;
+    background: var(--v);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.25s ease;
+}
+
+.gh-nav-menu > li:hover > a,
+.gh-nav-menu > li.active > a {
+    color: var(--v2);
+}
+
+.gh-nav-menu > li:hover > a::after,
+.gh-nav-menu > li.active > a::after {
+    transform: scaleX(1);
+}
+
+.gh-nav-dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: -14px;
+    min-width: 220px;
+    padding: 8px;
+    background: rgba(19, 34, 74, 0.98);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 20px 44px -12px rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(12px);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: all 0.22s ease;
+    list-style: none;
+    z-index: 9995;
+}
+
+.gh-nav-dropdown::before {
+    content: "";
+    position: absolute;
+    inset: -12px 0 auto;
+    height: 12px;
+}
+
+.gh-nav-menu > li:hover > .gh-nav-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.gh-nav-dropdown li {
+    display: block;
+}
+
+.gh-nav-dropdown li a {
+    display: block;
+    padding: 9px 14px;
+    font-size: 14px;
+    color: var(--ink);
+    border-radius: 9px;
+    transition: background 0.18s ease, color 0.18s ease;
+}
+
+.gh-nav-dropdown li a:hover {
+    background: rgba(212, 166, 58, 0.14);
+    color: var(--v2);
+}
+
+.gh-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.gh-nav-icon-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(14, 29, 63, 0.4);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: all 0.22s ease;
+    overflow: hidden;
+}
+
+.gh-nav-icon-btn:hover {
+    border-color: var(--v);
+    background: rgba(212, 166, 58, 0.18);
+    color: var(--v2);
+}
+
+.gh-nav-icon-btn img.header-sso-avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.gh-nav-icon-btn .cms-avatar-badge {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: var(--v);
+    color: var(--toi);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.gh-nav .lang-switcher .lang-toggle {
+    height: 40px;
+    padding: 0 13px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(14, 29, 63, 0.42);
+    backdrop-filter: blur(8px);
+    font-family: var(--b);
+    font-size: 13px;
+}
+
+.gh-nav .lang-switcher .lang-toggle::after {
+    display: none !important;
+    content: none !important;
+}
+
+.gh-nav .lang-switcher .lang-toggle:hover,
+.gh-nav .lang-switcher .lang-toggle[aria-expanded="true"] {
+    border-color: var(--v);
+    background: rgba(212, 166, 58, 0.2);
+}
+
+.gh-nav .lang-switcher .lang-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    left: auto;
+    min-width: 190px;
+    padding: 6px;
+    background: rgba(19, 34, 74, 0.98);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 20px 44px -12px rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(12px);
+}
+
+.gh-nav .lang-switcher .lang-item {
+    color: var(--ink) !important;
+    border-radius: 8px;
+}
+
+.gh-nav .lang-switcher .lang-item:hover {
+    background: rgba(212, 166, 58, 0.14) !important;
+    color: var(--v2) !important;
+}
+
+.gh-nav .lang-switcher .lang-item.active {
+    background: rgba(212, 166, 58, 0.2) !important;
+    color: var(--v2) !important;
+}
+
+.gh-nav .lang-switcher .lang-code {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--v2);
+}
+
+.gh-nav .lang-switcher .lang-item.active .lang-code {
+    background: var(--v);
+    color: var(--toi);
+}
+
+.gh-nav-tel {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 18px;
+    border-radius: 999px;
+    background: var(--gold-grad);
+    color: var(--toi) !important;
+    font-size: 14px;
+    font-weight: 700;
+    font-variant-numeric: lining-nums tabular-nums;
+    white-space: nowrap;
+    transition: all 0.22s ease;
+}
+
+.gh-nav-tel:hover {
+    background: var(--gold-grad-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px -8px rgba(212, 166, 58, 0.65);
+}
+
+.gh-nav-mobile-toggle {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(14, 29, 63, 0.55);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Mobile drawer */
+.gh-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 9996;
+    background: rgba(10, 21, 46, 0.72);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.25s ease;
+}
+
+.gh-drawer-backdrop.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.gh-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(340px, 86vw);
+    z-index: 9997;
+    background: var(--d1);
+    border-left: 1px solid var(--line);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    transform: translateX(100%);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    overflow-y: auto;
+}
+
+.gh-drawer.open {
+    transform: translateX(0);
+}
+
+.gh-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+}
+
+.gh-drawer-close {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.gh-drawer-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.gh-drawer-list > li > a {
+    display: block;
+    padding: 12px 6px;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ink);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.gh-drawer-list > li > a:hover {
+    color: var(--v);
+}
+
+.gh-drawer-sub {
+    list-style: none;
+    padding: 4px 0 8px 16px;
+    margin: 0;
+}
+
+.gh-drawer-sub a {
+    display: block;
+    padding: 7px 0;
+    font-size: 14px;
+    color: var(--mut);
+}
+
+
+/* Subpages: solid header, offset content */
+body:not(.home-gh) { padding-top: 96px; }
+body:not(.home-gh) .gh-nav { height: 96px; background: rgba(14,29,63,0.96); border-bottom-color: var(--line); box-shadow: 0 12px 32px -12px rgba(0,0,0,.35); }
+
+body:not(.home-gh) .gh-nav { backdrop-filter: none; }
+html { scrollbar-gutter: stable; }
+@view-transition { navigation: auto; }
+.gh-nav { view-transition-name: ghnav; }
+::view-transition-old(ghnav), ::view-transition-new(ghnav) { animation: none; mix-blend-mode: normal; }

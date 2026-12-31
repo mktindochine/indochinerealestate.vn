@@ -8,6 +8,9 @@
     <link rel="stylesheet" href="{{ asset('assets/css/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/common.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/header.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/fonts.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('assets/css/header-gh.css?v=5') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/responsive.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -459,6 +462,7 @@
 </div>
 
 <script src="{{ asset('assets/js/bootstrap.bundle.min.js') }}"></script>
+<script>(function(){var d=document.getElementById('ghDrawer'),b=document.getElementById('ghDrawerBackdrop'),o=document.getElementById('ghMobileOpen'),c=document.getElementById('ghMobileClose');var t=function(x){if(!d||!b)return;d.classList.toggle('open',x);b.classList.toggle('open',x);};if(o)o.onclick=function(){t(true)};if(c)c.onclick=function(){t(false)};if(b)b.onclick=function(){t(false)};})();</script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
 function togglePassword() {

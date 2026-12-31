@@ -4,7 +4,8 @@ document.querySelectorAll('.click_popup').forEach(el => {
     });
 });
 
-document.querySelector('.close-popup').addEventListener('click', function () {
+var _cp = document.querySelector('.close-popup');
+if (_cp) _cp.addEventListener('click', function () {
     document.getElementById('popup-banggia').style.display = 'none';
 });
 

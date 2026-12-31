@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    INDOCHINE REAL ESTATE — Luxury Editorial Homepage (inspired by greathouse.com.vn)
    Scoped strictly to body.home-gh so subpages remain untouched.
    ========================================================================== */
@@ -152,19 +152,19 @@ body.home-gh em.gh-em {
     position: fixed;
     inset: 0 0 auto;
     z-index: 9990;
-    height: 86px;
+    height: 96px;
     padding: 0 var(--px);
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 20px;
     background: linear-gradient(180deg, rgba(14, 29, 63, 0.78) 0%, rgba(14, 29, 63, 0.28) 65%, rgba(14, 29, 63, 0) 100%);
-    transition: background 0.3s ease, height 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
     border-bottom: 1px solid transparent;
 }
 
 .gh-nav.scrolled {
-    height: 72px;
+    height: 76px;
     background: rgba(14, 29, 63, 0.92);
     backdrop-filter: blur(14px);
     border-bottom-color: var(--line);
@@ -183,21 +183,24 @@ body.home-gh em.gh-em {
     align-items: center;
     justify-content: center;
     background: #fff;
-    padding: 5px 14px;
-    border-radius: 10px;
+    padding: 4px 10px;
+    border-radius: 12px;
     box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.6);
     border: 1px solid rgba(212, 166, 58, 0.35);
-    transition: transform 0.2s ease;
+    transform-origin: left center;
+    will-change: transform;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .gh-nav-logo-box img {
-    height: 36px;
+    height: 68px;
+    image-rendering: -webkit-optimize-contrast;
     width: auto;
     display: block;
 }
 
-.gh-nav.scrolled .gh-nav-logo-box img {
-    height: 30px;
+.gh-nav.scrolled .gh-nav-logo-box {
+    transform: scale(0.78);
 }
 
 .gh-nav-menu {
