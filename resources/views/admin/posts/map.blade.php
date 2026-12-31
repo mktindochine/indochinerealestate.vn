@@ -384,6 +384,22 @@
     };
     let activeBaseLayer = baseLayers.clean.addTo(map);
 
+    // Vietnam Islands labels: Hoang Sa & Truong Sa
+    [
+        { name: 'Quần đảo Hoàng Sa', sub: 'VIỆT NAM', coords: [16.5, 112.0] },
+        { name: 'Quần đảo Trường Sa', sub: 'VIỆT NAM', coords: [10.0, 114.2] }
+    ].forEach(item => {
+        L.marker(item.coords, {
+            interactive: false,
+            zIndexOffset: -100,
+            icon: L.divIcon({
+                className: 'adm-dot-wrap',
+                html: '<div style="display:inline-flex;flex-direction:column;align-items:center;gap:2px;white-space:nowrap;transform:translate(-50%,-50%);pointer-events:none;"><span style="font-size:11px;font-weight:700;color:#0b2247;background:rgba(255,255,255,0.85);padding:2px 8px;border-radius:999px;border:1px solid rgba(11,34,71,0.22);box-shadow:0 2px 6px rgba(0,0,0,0.14);">★ ' + item.name + '</span><span style="font-size:9.5px;font-weight:700;color:#b91c1c;text-shadow:0 0 4px #fff,0 0 8px #fff;letter-spacing:0.06em;">' + item.sub + '</span></div>',
+                iconSize: [0, 0]
+            })
+        }).addTo(map);
+    });
+
     document.querySelectorAll('.adm-map-style-btn').forEach(btn => {
         btn.addEventListener('click', function () {
             const key = btn.dataset.style;

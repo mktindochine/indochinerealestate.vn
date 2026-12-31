@@ -129,6 +129,39 @@
     border: 2.5px solid #ffffff;
     box-shadow: 0 0 0 4px rgba(11, 34, 71, 0.3), 0 4px 12px rgba(0, 0, 0, 0.4);
 }
+.vn-island-label {
+    background: transparent !important;
+    border: 0 !important;
+    pointer-events: none !important;
+}
+.vn-island-tag {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    white-space: nowrap;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    pointer-events: none;
+}
+.vn-island-name {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #0b2247;
+    background: rgba(255, 255, 255, 0.82);
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid rgba(11, 34, 71, 0.22);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+}
+.vn-island-sub {
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #b91c1c;
+    text-shadow: 0 0 4px rgba(255, 255, 255, 0.95), 0 0 8px rgba(255, 255, 255, 0.95);
+    letter-spacing: 0.06em;
+}
 
 /* Popup anchored BELOW clicked dot */
 .split-dot-popup {
@@ -548,6 +581,22 @@
         ])
     };
     let activeBase = baseLayers.clean.addTo(map);
+
+    // Vietnam Islands labels: Hoang Sa & Truong Sa
+    [
+        { name: 'Quần đảo Hoàng Sa', sub: 'VIỆT NAM', coords: [16.5, 112.0] },
+        { name: 'Quần đảo Trường Sa', sub: 'VIỆT NAM', coords: [10.0, 114.2] }
+    ].forEach(item => {
+        L.marker(item.coords, {
+            interactive: false,
+            zIndexOffset: -100,
+            icon: L.divIcon({
+                className: 'vn-island-label',
+                html: '<div class="vn-island-tag"><span class="vn-island-name">★ ' + item.name + '</span><span class="vn-island-sub">' + item.sub + '</span></div>',
+                iconSize: [0, 0]
+            })
+        }).addTo(map);
+    });
 
     document.querySelectorAll('.split-style-btn').forEach(btn => {
         btn.addEventListener('click', function () {
