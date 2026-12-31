@@ -41,9 +41,13 @@
                         @endforeach
                     </select>
                 </div>
-                <div>
+                <div class="mb-3">
                     <label class="form-label fw-semibold">Thứ tự hiển thị</label>
                     <input type="number" name="view" value="{{ $item->view ?? 0 }}" class="form-control">
+                </div>
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" role="switch" id="menuNewTab" name="new_tab" value="1" {{ old('new_tab', $item->new_tab ?? false) ? 'checked' : '' }}>
+                    <label class="form-check-label fw-semibold" for="menuNewTab">Mở trong tab mới</label>
                 </div>
             </div>
         </div>

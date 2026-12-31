@@ -37,7 +37,7 @@
         @foreach($topMenu as $val)
             @php $subs = $menu->where('parent', $val->id); $act = $isActive($val->slug) || $subs->contains(fn($s) => $isActive($s->slug)); @endphp
             <li class="{{ $act ? 'active' : '' }}">
-                <a {{ menu_link_attrs($val->slug) }}>
+                <a {{ menu_link_attrs($val->slug, (bool) ($val->new_tab ?? false)) }}>
                     <span>{{ $val->name }}</span>
                     @if($subs->count() > 0)
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
@@ -46,7 +46,7 @@
                 @if($subs->count() > 0)
                     <ul class="gh-nav-dropdown">
                         @foreach($subs as $sub)
-                            <li class="{{ $isActive($sub->slug) ? 'active' : '' }}"><a {{ menu_link_attrs($sub->slug) }}>{{ $sub->name }}</a></li>
+                            <li class="{{ $isActive($sub->slug) ? 'active' : '' }}"><a {{ menu_link_attrs($sub->slug, (bool) ($sub->new_tab ?? false)) }}>{{ $sub->name }}</a></li>
                         @endforeach
                     </ul>
                 @endif
@@ -133,18 +133,18 @@
             <li class="{{ $subs->count() > 0 ? 'has-sub' : '' }} {{ $act ? 'active open' : '' }}">
                 @if($subs->count() > 0)
                     <div class="gh-drawer-row">
-                        <a {{ menu_link_attrs($val->slug) }}>{{ $val->name }}</a>
+                        <a {{ menu_link_attrs($val->slug, (bool) ($val->new_tab ?? false)) }}>{{ $val->name }}</a>
                         <button type="button" class="gh-drawer-sub-toggle" aria-label="Toggle submenu" aria-expanded="{{ $act ? 'true' : 'false' }}">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
                         </button>
                     </div>
                     <ul class="gh-drawer-sub">
                         @foreach($subs as $sub)
-                            <li class="{{ $isActive($sub->slug) ? 'active' : '' }}"><a {{ menu_link_attrs($sub->slug) }}>{{ $sub->name }}</a></li>
+                            <li class="{{ $isActive($sub->slug) ? 'active' : '' }}"><a {{ menu_link_attrs($sub->slug, (bool) ($sub->new_tab ?? false)) }}>{{ $sub->name }}</a></li>
                         @endforeach
                     </ul>
                 @else
-                    <a {{ menu_link_attrs($val->slug) }}>{{ $val->name }}</a>
+                    <a {{ menu_link_attrs($val->slug, (bool) ($val->new_tab ?? false)) }}>{{ $val->name }}</a>
                 @endif
             </li>
         @endforeach

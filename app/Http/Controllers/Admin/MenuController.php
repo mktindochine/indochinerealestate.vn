@@ -31,8 +31,9 @@ class MenuController extends Controller
         $menu->user_id = Auth::id();
         $menu->parent = (int) $request->input('parent', 0);
         $menu->view = (int) $request->input('view', 0);
+        $menu->new_tab = $request->boolean('new_tab') ? 1 : 0;
 
-        $this->syncTranslations($menu, $request, ['name', 'slug'], 'name');
+        $this->syncTranslations($menu, $request, ['name', 'slug'], null);
         $menu->save();
 
         return redirect()->route('admin.menus.index')->with('success', 'Tạo menu thành công!');
@@ -52,8 +53,9 @@ class MenuController extends Controller
             $menu->parent = $parent;
         }
         $menu->view = (int) $request->input('view', 0);
+        $menu->new_tab = $request->boolean('new_tab') ? 1 : 0;
 
-        $this->syncTranslations($menu, $request, ['name', 'slug'], 'name');
+        $this->syncTranslations($menu, $request, ['name', 'slug'], null);
         $menu->save();
 
         return redirect()->route('admin.menus.index')->with('success', 'Cập nhật menu thành công!');
