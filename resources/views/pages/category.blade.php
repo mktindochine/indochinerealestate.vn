@@ -103,12 +103,17 @@
     transition: transform 0.16s ease, background 0.16s ease;
     cursor: pointer;
 }
+@keyframes splitHotPulse {
+    0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.72), 0 2px 10px rgba(220, 38, 38, 0.55); }
+    70% { box-shadow: 0 0 0 11px rgba(220, 38, 38, 0), 0 2px 10px rgba(220, 38, 38, 0.55); }
+    100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0), 0 2px 10px rgba(220, 38, 38, 0.55); }
+}
 .split-dot.is-hot {
-    width: 16px;
-    height: 16px;
-    background: #dc2626;
-    border: 2px solid #ffffff;
-    box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.32), 0 2px 10px rgba(220, 38, 38, 0.55);
+    width: 17px;
+    height: 17px;
+    background: radial-gradient(circle at 35% 35%, #ff5a5a, #dc2626);
+    border: 2.5px solid #fef08a;
+    animation: splitHotPulse 1.8s infinite;
 }
 .split-dot:hover,
 .split-dot.is-active {
@@ -350,6 +355,24 @@
     transform: translateY(-2px);
     border-color: rgba(212, 175, 55, 0.55);
     background: rgba(255, 255, 255, 0.07);
+}
+.split-card.is-hot-card {
+    border-color: rgba(245, 196, 81, 0.6);
+    background: linear-gradient(180deg, rgba(212, 175, 55, 0.14) 0%, rgba(255, 255, 255, 0.04) 100%);
+    box-shadow: 0 4px 16px rgba(212, 175, 55, 0.14);
+}
+.split-card-hot-tag {
+    position: absolute;
+    right: 6px;
+    top: 6px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ef4444, #b91c1c);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(220, 38, 38, 0.55);
 }
 .split-card.is-active {
     border-color: #f3d27a;
@@ -733,15 +756,19 @@
         const markers = [];
         filtered.forEach(p => {
             if (p.lat === null || p.lng === null || isNaN(p.lat) || isNaN(p.lng)) return;
-            const isHot = p.hot || p.monopoly || p.newLaunch;
-            const size = isHot ? 15 : 12;
+            const isHot = !!p.hot;
+            const size = isHot ? 17 : 13;
             const icon = L.divIcon({
                 html: '<div class="split-dot' + (isHot ? ' is-hot' : '') + '"></div>',
                 className: 'split-dot-wrap',
                 iconSize: [size, size],
                 iconAnchor: [size / 2, size / 2]
             });
-            const m = L.marker([p.lat, p.lng], { icon: icon, title: p.name });
+            const m = L.marker([p.lat, p.lng], {
+                icon: icon,
+                title: p.name,
+                zIndexOffset: isHot ? 500 : 0
+            });
             m.on('click', function (e) {
                 L.DomEvent.stopPropagation(e);
                 selectProject(p, 'map');
@@ -765,12 +792,14 @@
         }
 
         gridEl.innerHTML = filtered.map(p => {
-            const badge = p.monopoly ? 'Độc quyền' : (p.newLaunch ? 'Mới ra mắt' : (p.hot ? 'Nổi bật' : p.catName));
+            const badge = p.monopoly ? 'Độc quyền' : (p.newLaunch ? 'Mới ra mắt' : p.catName);
+            const hotTag = p.hot ? '<span class="split-card-hot-tag">🔥 HOT</span>' : '';
             return `
-                <article class="split-card" data-id="${p.id}">
+                <article class="split-card${p.hot ? ' is-hot-card' : ''}" data-id="${p.id}">
                     <div class="split-card-img">
                         <img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">
                         <span class="split-card-badge">${esc(badge)}</span>
+                        ${hotTag}
                     </div>
                     <div class="split-card-body">
                         <div class="split-card-loc">📍 ${esc(p.loc)}</div>

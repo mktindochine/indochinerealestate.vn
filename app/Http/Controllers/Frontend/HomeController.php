@@ -103,8 +103,11 @@ class HomeController extends Controller
             }
 
             $perPage = (int) $request->get('per_page', 12);
+            $query->orderByRaw("CASE WHEN hot = 'true' THEN 0 ELSE 1 END")
+                ->orderBy('updated_at', 'DESC')
+                ->orderBy('id', 'DESC');
             $mapProjects = $this->buildMapProjects((clone $query)->get());
-            $posts = $query->orderBy('updated_at', 'DESC')->orderBy('id', 'DESC')->paginate($perPage)->appends($request->query());
+            $posts = $query->paginate($perPage)->appends($request->query());
 
             return view('pages.category', compact('data', 'cats', 'provinces', 'posts', 'mapProjects'));
         }

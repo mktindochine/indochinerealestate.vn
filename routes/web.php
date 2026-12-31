@@ -46,6 +46,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('translations/item', [TranslationController::class, 'translateItem'])->name('translations.item');
         Route::post('translations/fields', [TranslationController::class, 'translateFields'])->name('translations.fields');
         Route::resource('categories', CategoryController::class)->except(['show']);
+        Route::post('menus/{menu}/order', [MenuController::class, 'updateOrder'])->name('menus.order');
         Route::resource('menus', MenuController::class)->except(['show']);
         Route::resource('sliders', SliderController::class)->except(['show']);
         Route::get('posts/map', [PostController::class, 'map'])->name('posts.map');

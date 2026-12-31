@@ -58,9 +58,21 @@
                     @endphp
                     <tr data-name="{{ mb_strtolower($item->translate('vi')?->name ?? '') }}">
                         <td class="text-muted fw-medium">#{{ $item->id }}</td>
-                        <td class="fw-semibold text-dark">{{ $item->parent ? '— ' : '' }}{{ $item->translate('vi')?->name }}</td>
+                        <td class="{{ ($item->tree_depth ?? 0) > 0 ? 'fw-normal text-secondary' : 'fw-semibold text-dark' }}" style="padding-left: {{ 12 + (($item->tree_depth ?? 0) * 22) }}px;">
+                            @if(($item->tree_depth ?? 0) > 0)
+                                <span class="text-muted me-1">{{ str_repeat('— ', $item->tree_depth) }}</span>
+                            @endif
+                            {{ $item->translate('vi')?->name }}
+                        </td>
                         <td class="small text-muted">{{ $item->translate('vi')?->slug }}</td>
-                        <td><span class="badge bg-light text-dark border">{{ $item->view }}</span></td>
+                        <td>
+                            <input type="number"
+                                   class="form-control form-control-sm text-center js-menu-order"
+                                   value="{{ $item->view }}"
+                                   data-url="{{ route('admin.menus.order', $item) }}"
+                                   style="width: 68px;"
+                                   title="Nhập STT rồi nhấn Enter hoặc click ra ngoài để lưu">
+                        </td>
                         <td data-locale-badges="menu:{{ $item->id }}">
                             @foreach($supportedLocaleKeys as $loc)
                                 <span class="badge {{ $item->hasTranslation($loc) ? 'bg-success-subtle text-success' : 'bg-light text-muted border' }}" data-locale-badge="{{ $loc }}">{{ strtoupper($loc) }}</span>
@@ -114,6 +126,38 @@ document.addEventListener('DOMContentLoaded', function () {
         const q = search.value.trim().toLowerCase();
         rows.forEach(tr => {
             tr.style.display = (q === '' || tr.dataset.name.includes(q)) ? '' : 'none';
+        });
+    });
+
+    const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '{{ csrf_token() }}';
+    document.querySelectorAll('.js-menu-order').forEach(input => {
+        const saveOrder = async () => {
+            const url = input.dataset.url;
+            input.disabled = true;
+            try {
+                const res = await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': csrfToken,
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({ view: parseInt(input.value || '0', 10) })
+                });
+                if (res.ok) {
+                    input.classList.add('border-success');
+                    setTimeout(() => input.classList.remove('border-success'), 1000);
+                }
+            } finally {
+                input.disabled = false;
+            }
+        };
+        input.addEventListener('change', saveOrder);
+        input.addEventListener('keydown', e => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                input.blur();
+            }
         });
     });
 });

@@ -14,8 +14,39 @@ class MenuController extends Controller
 
     public function index()
     {
-        $items = Menu::with('translations')->orderBy('view', 'asc')->orderBy('id', 'asc')->get();
+        $all = Menu::with('translations')->orderBy('view', 'asc')->orderBy('id', 'asc')->get();
+        $items = $this->buildMenuTree($all);
         return view('admin.menus.index', compact('items'));
+    }
+
+    private function buildMenuTree($menus, int $parentId = 0, int $depth = 0, array &$visited = []): \Illuminate\Support\Collection
+    {
+        $result = collect();
+        foreach ($menus->where('parent', $parentId) as $item) {
+            if (isset($visited[$item->id])) {
+                continue;
+            }
+            $visited[$item->id] = true;
+            $item->tree_depth = $depth;
+            $result->push($item);
+
+            $children = $this->buildMenuTree($menus, (int) $item->id, $depth + 1, $visited);
+            foreach ($children as $child) {
+                $result->push($child);
+            }
+        }
+
+        if ($depth === 0) {
+            foreach ($menus as $item) {
+                if (!isset($visited[$item->id])) {
+                    $visited[$item->id] = true;
+                    $item->tree_depth = 0;
+                    $result->push($item);
+                }
+            }
+        }
+
+        return $result;
     }
 
     public function create()
@@ -59,6 +90,17 @@ class MenuController extends Controller
         $menu->save();
 
         return redirect()->route('admin.menus.index')->with('success', 'Cập nhật menu thành công!');
+    }
+
+    public function updateOrder(Request $request, Menu $menu)
+    {
+        $menu->view = (int) $request->input('view', 0);
+        $menu->save();
+
+        return response()->json([
+            'ok' => true,
+            'view' => $menu->view,
+        ]);
     }
 
     public function destroy(Menu $menu)
