@@ -34,6 +34,27 @@ if (!function_exists('locale_url')) {
     }
 }
 
+if (!function_exists('menu_link_attrs')) {
+    /**
+     * href (and target) attributes for a CMS menu slug.
+     * Full URLs open in a new tab as-is; "#" is a parent item without its own page.
+     */
+    function menu_link_attrs(?string $slug): \Illuminate\Support\HtmlString
+    {
+        $slug = trim((string) $slug);
+
+        if ($slug === '#') {
+            $attrs = 'href="javascript:void(0)"';
+        } elseif (preg_match('#^https?://#i', $slug)) {
+            $attrs = 'href="' . e($slug) . '" target="_blank" rel="noopener"';
+        } else {
+            $attrs = 'href="' . e(locale_url($slug)) . '"';
+        }
+
+        return new \Illuminate\Support\HtmlString($attrs);
+    }
+}
+
 if (!function_exists('switch_locale_url')) {
     function switch_locale_url(string $targetLocale, $post = null, $data = null): string
     {

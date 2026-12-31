@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="{{ current_locale() }}">
 <head>
     <!-- seo -->
@@ -43,7 +43,7 @@
     <link href="assets/css/swiper-bundle.min.css" rel="stylesheet">
     <link href="assets/css/fonts.css" rel="stylesheet">
     <link href="assets/css/common.css" rel="stylesheet">
-    <link href="assets/css/header.css" rel="stylesheet">
+    <link href="assets/css/header.css?v=31" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800&display=swap" rel="stylesheet">

@@ -37,7 +37,7 @@
         @foreach($topMenu as $val)
             @php $subs = $menu->where('parent', $val->id); $act = $isActive($val->slug) || $subs->contains(fn($s) => $isActive($s->slug)); @endphp
             <li class="{{ $act ? 'active' : '' }}">
-                <a href="{{ locale_url($val->slug) }}">
+                <a {{ menu_link_attrs($val->slug) }}>
                     <span>{{ $val->name }}</span>
                     @if($subs->count() > 0)
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
@@ -46,7 +46,7 @@
                 @if($subs->count() > 0)
                     <ul class="gh-nav-dropdown">
                         @foreach($subs as $sub)
-                            <li class="{{ $isActive($sub->slug) ? 'active' : '' }}"><a href="{{ locale_url($sub->slug) }}">{{ $sub->name }}</a></li>
+                            <li class="{{ $isActive($sub->slug) ? 'active' : '' }}"><a {{ menu_link_attrs($sub->slug) }}>{{ $sub->name }}</a></li>
                         @endforeach
                     </ul>
                 @endif
@@ -135,11 +135,11 @@
         @foreach($topMenu as $val)
             @php $subs = $menu->where('parent', $val->id); $act = $isActive($val->slug) || $subs->contains(fn($s) => $isActive($s->slug)); @endphp
             <li class="{{ $act ? 'active' : '' }}">
-                <a href="{{ locale_url($val->slug) }}">{{ $val->name }}</a>
+                <a {{ menu_link_attrs($val->slug) }}>{{ $val->name }}</a>
                 @if($subs->count() > 0)
                     <ul class="gh-drawer-sub">
                         @foreach($subs as $sub)
-                            <li><a href="{{ locale_url($sub->slug) }}">{{ $sub->name }}</a></li>
+                            <li><a {{ menu_link_attrs($sub->slug) }}>{{ $sub->name }}</a></li>
                         @endforeach
                     </ul>
                 @endif
