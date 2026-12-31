@@ -47,7 +47,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800&display=swap" rel="stylesheet">
-    <link href="assets/css/header-gh.css?v=11" rel="stylesheet">
+    <link href="assets/css/header-gh.css?v=13" rel="stylesheet">
     <link href="assets/css/footer.css" rel="stylesheet">
     <link href="assets/css/sort.css" rel="stylesheet">
     <link href="assets/css/card.css" rel="stylesheet">

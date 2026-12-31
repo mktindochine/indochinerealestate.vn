@@ -64,25 +64,26 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: #fff;
-    padding: 4px 10px;
-    border-radius: 12px;
-    box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.6);
-    border: 1px solid rgba(212, 166, 58, 0.35);
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+    border: none;
     transform-origin: left center;
     will-change: transform;
     transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .gh-nav-logo-box img {
-    height: 68px;
-    image-rendering: -webkit-optimize-contrast;
+    height: 66px;
     width: auto;
     display: block;
+    filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.4));
+    image-rendering: -webkit-optimize-contrast;
 }
 
 .gh-nav.scrolled .gh-nav-logo-box {
-    transform: scale(0.78);
+    transform: scale(0.8);
 }
 
 .gh-nav-menu {
@@ -469,11 +470,10 @@ html { scrollbar-gutter: stable; }
         padding-top: 60px;
     }
     .gh-nav-logo-box {
-        padding: 3px 7px;
-        border-radius: 8px;
+        padding: 0;
     }
     .gh-nav-logo-box img {
-        height: 36px;
+        height: 44px;
     }
     .gh-nav-tel {
         display: none;
@@ -515,13 +515,20 @@ footer.gh-footer {
     --px: max(20px, 4vw);
     --maxw: 1520px;
 
-    background: var(--d0);
+    background: linear-gradient(180deg, #132550 0%, #0b1733 100%);
     color: var(--mut);
-    border-top: 1px solid var(--line);
-    padding: 56px 0 32px;
+    border-top: 2px solid rgba(212, 166, 58, 0.55);
+    box-shadow: 0 -16px 40px -18px rgba(0, 0, 0, 0.6);
+    padding: 60px 0 32px;
     font-family: var(--b);
     font-size: 14.5px;
     line-height: 1.65;
+}
+.gh-footer-logo {
+    height: 76px;
+    width: auto;
+    display: block;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.35));
 }
 footer.gh-footer a {
     display: inline;
@@ -548,12 +555,24 @@ footer.gh-footer .gh-link-underline:hover {
 }
 .gh-footer h5 {
     font-family: var(--h);
-    font-size: 18px;
-    font-weight: 600;
+    font-size: 16px;
+    font-weight: 700;
     color: var(--v2);
-    text-transform: none;
-    letter-spacing: 0;
-    margin: 0 0 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 0 0 18px;
+    padding-bottom: 10px;
+    position: relative;
+}
+.gh-footer h5::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 34px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--v), var(--v2));
+    border-radius: 2px;
 }
 .gh-footer p {
     margin: 0 0 10px;
@@ -565,18 +584,37 @@ footer.gh-footer .gh-link-underline:hover {
     margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 11px;
 }
 .gh-footer-links li {
     display: block;
     width: 100%;
 }
 .gh-footer-links a {
-    color: rgba(243, 238, 229, 0.88);
-    padding: 0;
-    transition: color 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #f3eee5;
+    font-weight: 500;
+    padding: 2px 0;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+.gh-footer-links a::before {
+    content: "›";
+    color: var(--v);
+    font-size: 17px;
+    line-height: 1;
+    font-weight: 700;
+    transition: transform 0.2s ease;
 }
 .gh-footer-links a:hover {
+    color: var(--v2);
+    transform: translateX(3px);
+}
+.gh-footer-links a:hover::before {
+    transform: translateX(2px);
+}
+.gh-footer-links a strong {
     color: var(--v2);
 }
 .gh-footer-bottom {

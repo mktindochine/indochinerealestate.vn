@@ -10,7 +10,7 @@
         <div class="gh-footer-grid">
             <div>
                 <div class="mb-3">
-                    <img src="data/images/logo_-02.png" alt="Indochine Real Estate" style="height: 52px; width: auto;">
+                    <img src="data/images/logo_-02.png" alt="Indochine Real Estate" class="gh-footer-logo">
                 </div>
                 <p>
                     Công ty Cổ phần Bất động sản Indochine — đơn vị phát triển kinh doanh và phân phối dự án căn hộ, biệt thự, nhà phố và bất động sản nghỉ dưỡng trên khắp ba miền Bắc – Trung – Nam.

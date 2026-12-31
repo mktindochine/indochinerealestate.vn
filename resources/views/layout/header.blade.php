@@ -26,7 +26,7 @@
 <header class="gh-nav" id="ghNav">
     <a class="gh-nav-logo" href="{{ locale_url('/') }}" aria-label="{{ $setting->name ?? 'Indochine Real Estate' }}">
         <span class="gh-nav-logo-box">
-            <img src="data/images/{{ $setting->img }}" alt="{{ $setting->name ?? 'INDOCHINE' }}">
+            <img src="data/images/logo_-02.png" alt="{{ $setting->name ?? 'INDOCHINE' }}">
         </span>
     </a>
 
@@ -55,10 +55,6 @@
     </ul>
 
     <div class="gh-nav-actions">
-        <a href="#gh-explorer" class="gh-nav-icon-btn" title="{{ __('site.search') }}" aria-label="{{ __('site.search') }}">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        </a>
-
         @if($ssoLoggedIn)
             <a href="{{ route('sso.apps') }}" class="gh-nav-icon-btn" title="{{ __('site.sso_choose_app') }}">
                 @if(!empty($headerAvatar['primary']))
@@ -127,7 +123,7 @@
 <div class="gh-drawer-backdrop" id="ghDrawerBackdrop"></div>
 <aside class="gh-drawer" id="ghDrawer" aria-hidden="true">
     <div class="gh-drawer-head">
-        <span class="gh-nav-logo-box"><img src="data/images/{{ $setting->img }}" alt="{{ $setting->name ?? 'INDOCHINE' }}"></span>
+        <span class="gh-nav-logo-box"><img src="data/images/logo_-02.png" alt="{{ $setting->name ?? 'INDOCHINE' }}"></span>
         <button type="button" class="gh-drawer-close" id="ghMobileClose" aria-label="Close">&times;</button>
     </div>
     <ul class="gh-drawer-list">
