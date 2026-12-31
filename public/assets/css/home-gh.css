@@ -528,17 +528,30 @@ body.home-gh em.gh-em {
     color: var(--v);
 }
 
+.gh-drawer-list li,
+.gh-drawer-sub li {
+    display: block;
+    width: 100%;
+}
+
 .gh-drawer-sub {
     list-style: none;
     padding: 4px 0 8px 16px;
     margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
 }
 
 .gh-drawer-sub a {
     display: block;
-    padding: 7px 0;
+    padding: 8px 0;
     font-size: 14px;
     color: var(--mut);
+}
+
+.gh-drawer-sub a:hover {
+    color: var(--v2);
 }
 
 /* ---------- Section 1: Hero ---------- */
@@ -2204,11 +2217,42 @@ body.home-gh .custom-zalo-widget-wrap {
 }
 
 @media (max-width: 640px) {
-    .gh-nav {
-        height: 70px;
-        padding: 0 16px;
+    .gh-nav,
+    .gh-nav.scrolled {
+        height: 60px;
+        padding: 0 12px;
+        gap: 8px;
+    }
+    .gh-nav-logo-box {
+        padding: 3px 7px;
+        border-radius: 8px;
+    }
+    .gh-nav-logo-box img {
+        height: 36px;
     }
     .gh-nav-tel {
+        display: none;
+    }
+    .gh-nav-actions {
+        gap: 6px;
+    }
+    .gh-nav-icon-btn {
+        width: 36px;
+        height: 36px;
+    }
+    .gh-nav .lang-switcher .lang-toggle {
+        height: 36px;
+        padding: 0 10px;
+        font-size: 12px;
+    }
+    .gh-nav-mobile-toggle {
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        justify-content: center;
+        border-radius: 50%;
+    }
+    .gh-nav-mobile-toggle span {
         display: none;
     }
     .gh-proj-grid,
