@@ -82,7 +82,10 @@ $frontendRoutes = function () {
     Route::get('/', [HomeController::class, 'index'])->name('home');
     Route::get('sitemap.xml', [HomeController::class, 'sitemap'])->name('sitemap');
     Route::post('question', [HomeController::class, 'submitQuestion'])->name('question');
-    Route::view('bat-dong-san-2026', 'pages.bat-dong-san-2026')->name('bds2026');
+    Route::get('bat-dong-san-2026', function () {
+        $loc = current_locale();
+        return view()->first(["pages.bat-dong-san-2026-{$loc}", 'pages.bat-dong-san-2026']);
+    })->name('bds2026');
     Route::get('location/{slug}', [HomeController::class, 'province'])->name('location');
     Route::get('{slug}', [HomeController::class, 'category'])->name('category');
     Route::get('{catslug}/{slug}', [HomeController::class, 'post'])->name('post');
