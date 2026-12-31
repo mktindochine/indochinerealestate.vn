@@ -386,8 +386,8 @@
 
     // Vietnam Islands labels: Hoang Sa & Truong Sa
     [
-        { name: 'Quần đảo Hoàng Sa', sub: 'VIỆT NAM', coords: [16.5, 112.0] },
-        { name: 'Quần đảo Trường Sa', sub: 'VIỆT NAM', coords: [10.0, 114.2] }
+        { name: 'Hoàng Sa', sub: 'VIỆT NAM', coords: [16.5, 112.0] },
+        { name: 'Trường Sa', sub: 'VIỆT NAM', coords: [10.0, 114.2] }
     ].forEach(item => {
         L.marker(item.coords, {
             interactive: false,
