@@ -374,6 +374,31 @@
     color: #fff;
     box-shadow: 0 2px 8px rgba(220, 38, 38, 0.55);
 }
+.split-card-360 {
+    position: absolute;
+    right: 7px;
+    bottom: 7px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #06b6d4, #2563eb);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    border: 1.5px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 2px 10px rgba(37, 99, 235, 0.65);
+    z-index: 3;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.split-card-360:hover {
+    color: #fff;
+    transform: scale(1.08);
+    box-shadow: 0 4px 14px rgba(6, 182, 212, 0.85);
+}
 .split-card.is-active {
     border-color: #f3d27a;
     background: rgba(212, 175, 55, 0.12);
@@ -794,12 +819,19 @@
         gridEl.innerHTML = filtered.map(p => {
             const badge = p.monopoly ? 'Độc quyền' : (p.newLaunch ? 'Mới ra mắt' : p.catName);
             const hotTag = p.hot ? '<span class="split-card-hot-tag">🔥 HOT</span>' : '';
+            const tag360 = p.link3d
+                ? `<a href="${esc(p.link3d)}" target="_blank" rel="noopener" class="split-card-360" title="Xem dự án 360° / 3D" onclick="event.stopPropagation()">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><ellipse cx="12" cy="12" rx="9" ry="4"></ellipse><line x1="12" y1="3" x2="12" y2="21"></line></svg>
+                        <span>360°</span>
+                   </a>`
+                : '';
             return `
                 <article class="split-card${p.hot ? ' is-hot-card' : ''}" data-id="${p.id}">
                     <div class="split-card-img">
                         <img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">
                         <span class="split-card-badge">${esc(badge)}</span>
                         ${hotTag}
+                        ${tag360}
                     </div>
                     <div class="split-card-body">
                         <div class="split-card-loc">📍 ${esc(p.loc)}</div>

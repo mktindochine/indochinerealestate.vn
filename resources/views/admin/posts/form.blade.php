@@ -777,7 +777,15 @@
                     </div>
                     <div class="mb-3">
                         <label class="form-label small fw-semibold">Link 3D dự án</label>
-                        <input type="text" name="link_3d" value="{{ $item->link_3d }}" class="form-control form-control-sm" placeholder="https://...">
+                        <div class="input-group input-group-sm">
+                            <input type="text" id="postLink3dInput" name="link_3d" value="{{ $item->link_3d }}" class="form-control form-control-sm" placeholder="https://...">
+                            <button type="button"
+                                    class="btn btn-outline-secondary"
+                                    title="Mở link 3D trong tab mới"
+                                    onclick="const v = document.getElementById('postLink3dInput')?.value.trim(); if (v) window.open(v, '_blank', 'noopener');">
+                                <i class="ri-external-link-line"></i>
+                            </button>
+                        </div>
                     </div>
                 @endif
 

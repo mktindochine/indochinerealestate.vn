@@ -188,6 +188,7 @@ class HomeController extends Controller
                 'hot' => $p->hot === 'true',
                 'lat' => $p->lat !== null ? (float) $p->lat : null,
                 'lng' => $p->lng !== null ? (float) $p->lng : null,
+                'link3d' => trim((string) ($p->link_3d ?? '')),
             ];
         })->filter(fn($x) => $x['name'] !== '')->values();
     }
