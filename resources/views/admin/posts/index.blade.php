@@ -12,6 +12,12 @@
         <span>Dịch tự động</span>
     </button>
     @if($type === 'Product')
+        <a href="{{ route('admin.posts.map') }}"
+           class="btn btn-soft-primary btn-sm d-inline-flex align-items-center gap-1"
+           title="Xem và chỉnh vị trí các dự án trên bản đồ">
+            <i class="ri-map-pin-2-line"></i>
+            <span>Bản đồ dự án</span>
+        </a>
         <button type="button"
                 class="btn btn-success btn-sm d-inline-flex align-items-center gap-1"
                 data-bs-toggle="modal"

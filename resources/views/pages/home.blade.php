@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
-<link href="assets/css/home-gh.css?v=22" rel="stylesheet">
+<link href="assets/css/home-gh.css?v=23" rel="stylesheet">
 @endsection
 
 @php
@@ -136,6 +136,8 @@
             'monopoly' => (int) ($p->monopoly ?? 0) === 1,
             'newLaunch' => (int) ($p->new_product ?? 0) === 1,
             'hot' => $p->hot === 'true',
+            'lat' => $p->lat !== null ? (float) $p->lat : null,
+            'lng' => $p->lng !== null ? (float) $p->lng : null,
         ];
     })->filter(fn($x) => $x['name'] !== '')->values();
 

@@ -103,9 +103,10 @@ class HomeController extends Controller
             }
 
             $perPage = (int) $request->get('per_page', 12);
+            $mapProjects = $this->buildMapProjects((clone $query)->get());
             $posts = $query->orderBy('updated_at', 'DESC')->orderBy('id', 'DESC')->paginate($perPage)->appends($request->query());
 
-            return view('pages.category', compact('data', 'cats', 'provinces', 'posts'));
+            return view('pages.category', compact('data', 'cats', 'provinces', 'posts', 'mapProjects'));
         }
 
         if ($data->sort_by === 'News') {
@@ -135,14 +136,57 @@ class HomeController extends Controller
         $data = Province::with('translations')->whereTranslation('slug', $slug)->first()
             ?? Province::with('translations')->where('slug', $slug)->firstOrFail();
 
-        $posts = Post::with(['translations', 'Category.translations', 'Province.translations', 'District', 'Street'])
+        $postsQuery = Post::with(['translations', 'Category.translations', 'Province.translations', 'District', 'Street'])
             ->where('province_id', $data->id)
             ->where('status', 'true')
             ->orderBy('updated_at', 'DESC')
-            ->orderBy('id', 'DESC')
-            ->paginate(30);
+            ->orderBy('id', 'DESC');
 
-        return view('pages.category', compact('cats', 'provinces', 'data', 'posts'));
+        $mapProjects = $this->buildMapProjects((clone $postsQuery)->get());
+        $posts = $postsQuery->paginate(30);
+
+        return view('pages.category', compact('cats', 'provinces', 'data', 'posts', 'mapProjects'));
+    }
+
+    private function buildMapProjects($collection)
+    {
+        $northSlugs = ['thanh-pho-ha-noi', 'bac-ninh', 'thai-nguyen', 'thanh-pho-hai-phong', 'hung-yen', 'quang-ninh', 'phu-tho', 'ninh-binh', 'hai-duong', 'vinh-phuc', 'bac-giang', 'lao-cai', 'hoa-binh', 'nam-dinh', 'thai-binh', 'lang-son', 'tuyen-quang', 'cao-bang', 'dien-bien', 'lai-chau', 'son-la', 'ha-giang', 'bac-kan', 'yen-bai', 'ha-nam'];
+        $centralSlugs = ['thanh-pho-da-nang', 'khanh-hoa', 'quang-tri', 'thua-thien-hue', 'thanh-pho-hue', 'quang-nam', 'quang-ngai', 'binh-dinh', 'phu-yen', 'nghe-an', 'ha-tinh', 'thanh-hoa', 'quang-binh', 'ninh-thuan', 'binh-thuan', 'gia-lai', 'dak-lak', 'dak-nong', 'kon-tum', 'lam-dong'];
+
+        return $collection->map(function ($p) use ($northSlugs, $centralSlugs) {
+            $provSlug = $p->Province?->getRawOriginal('slug') ?: ($p->Province?->slug ?? '');
+            $region = in_array($provSlug, $northSlugs, true) ? 'north' : (in_array($provSlug, $centralSlugs, true) ? 'central' : 'south');
+            $provName = $p->Province?->name ?? '';
+            $shortProv = preg_replace('/^(Thành phố|Tỉnh)\s+/u', '', $provName);
+            $img = (!empty($p->img) && file_exists(public_path('data/images/' . $p->img)))
+                ? 'data/images/' . $p->img
+                : 'data/no_image.jpg';
+
+            $price = is_numeric($p->price) ? (float) $p->price : 0;
+            $priceText = $price > 0
+                ? ($price >= 1000000000
+                    ? rtrim(rtrim(number_format($price / 1000000000, 2, '.', ''), '0'), '.') . ' ' . __('site.billion')
+                    : rtrim(rtrim(number_format($price / 1000000, 1, '.', ''), '0'), '.') . ' ' . __('site.million') . '/m²')
+                : __('site.contact_price');
+
+            return [
+                'id' => $p->id,
+                'name' => (string) ($p->name ?? ''),
+                'loc' => $shortProv ?: 'Việt Nam',
+                'provId' => (int) ($p->province_id ?? 0),
+                'region' => $region,
+                'catId' => (int) ($p->category_id ?? 0),
+                'catName' => (string) ($p->Category?->name ?? 'Dự án'),
+                'price' => $priceText,
+                'url' => locale_url(($p->Category?->slug ?? 'du-an') . '/' . $p->slug),
+                'img' => $img,
+                'monopoly' => (int) ($p->monopoly ?? 0) === 1,
+                'newLaunch' => (int) ($p->new_product ?? 0) === 1,
+                'hot' => $p->hot === 'true',
+                'lat' => $p->lat !== null ? (float) $p->lat : null,
+                'lng' => $p->lng !== null ? (float) $p->lng : null,
+            ];
+        })->filter(fn($x) => $x['name'] !== '')->values();
     }
 
     public function post($catslug, $slug)

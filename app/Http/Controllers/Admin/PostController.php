@@ -60,6 +60,66 @@ class PostController extends Controller
         return view('admin.posts.index', compact('items', 'type', 'q', 'categories', 'categoryId', 'status', 'hot'));
     }
 
+    public function map()
+    {
+        $northSlugs = ['thanh-pho-ha-noi', 'bac-ninh', 'thai-nguyen', 'thanh-pho-hai-phong', 'hung-yen', 'quang-ninh', 'phu-tho', 'ninh-binh', 'hai-duong', 'vinh-phuc', 'bac-giang', 'lao-cai', 'hoa-binh', 'nam-dinh', 'thai-binh', 'lang-son', 'tuyen-quang', 'cao-bang', 'dien-bien', 'lai-chau', 'son-la', 'ha-giang', 'bac-kan', 'yen-bai', 'ha-nam'];
+        $centralSlugs = ['thanh-pho-da-nang', 'khanh-hoa', 'quang-tri', 'thua-thien-hue', 'thanh-pho-hue', 'quang-nam', 'quang-ngai', 'binh-dinh', 'phu-yen', 'nghe-an', 'ha-tinh', 'thanh-hoa', 'quang-binh', 'ninh-thuan', 'binh-thuan', 'gia-lai', 'dak-lak', 'dak-nong', 'kon-tum', 'lam-dong'];
+
+        $projects = Post::with(['translations', 'Category.translations', 'Province.translations'])
+            ->where('sort_by', 'Product')
+            ->orderBy('updated_at', 'desc')
+            ->orderBy('id', 'desc')
+            ->get()
+            ->map(function ($p) use ($northSlugs, $centralSlugs) {
+                $provSlug = $p->Province?->getRawOriginal('slug') ?: ($p->Province?->slug ?? '');
+                $region = in_array($provSlug, $northSlugs, true) ? 'north' : (in_array($provSlug, $centralSlugs, true) ? 'central' : 'south');
+                $provName = $p->Province?->translate('vi')?->name ?? $p->Province?->name ?? '';
+                $shortProv = preg_replace('/^(Thành phố|Tỉnh)\s+/u', '', $provName);
+                $img = (!empty($p->img) && file_exists(public_path('data/images/' . $p->img)))
+                    ? asset('data/images/' . $p->img)
+                    : asset('data/no_image.jpg');
+
+                return [
+                    'id' => $p->id,
+                    'name' => (string) ($p->translate('vi')?->name ?? $p->name ?? ('Dự án #' . $p->id)),
+                    'loc' => $shortProv ?: 'Việt Nam',
+                    'region' => $region,
+                    'catName' => (string) ($p->Category?->translate('vi')?->name ?? 'Dự án'),
+                    'status' => $p->status === 'true',
+                    'hot' => $p->hot === 'true',
+                    'monopoly' => (int) ($p->monopoly ?? 0) === 1,
+                    'newLaunch' => (int) ($p->new_product ?? 0) === 1,
+                    'img' => $img,
+                    'editUrl' => route('admin.posts.edit', $p->id),
+                    'webUrl' => url(($p->Category?->slug ?? 'du-an') . '/' . ($p->translate('vi')?->slug ?? $p->slug)),
+                    'saveUrl' => route('admin.posts.coordinates', $p->id),
+                    'lat' => $p->lat !== null ? (float) $p->lat : null,
+                    'lng' => $p->lng !== null ? (float) $p->lng : null,
+                ];
+            })
+            ->values();
+
+        return view('admin.posts.map', compact('projects'));
+    }
+
+    public function updateCoordinates(Request $request, Post $post)
+    {
+        $data = $request->validate([
+            'lat' => 'required|numeric|between:-90,90',
+            'lng' => 'required|numeric|between:-180,180',
+        ]);
+
+        $post->lat = round((float) $data['lat'], 7);
+        $post->lng = round((float) $data['lng'], 7);
+        $post->save();
+
+        return response()->json([
+            'ok' => true,
+            'lat' => (float) $post->lat,
+            'lng' => (float) $post->lng,
+        ]);
+    }
+
     public function searchProjects(Request $request)
     {
         $keyword = trim((string) $request->get('q', ''));

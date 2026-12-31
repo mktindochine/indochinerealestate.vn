@@ -127,22 +127,32 @@
         <button type="button" class="gh-drawer-close" id="ghMobileClose" aria-label="Close">&times;</button>
     </div>
     <ul class="gh-drawer-list">
-        <li><a href="{{ locale_url('/') }}">{{ __('site.home') }}</a></li>
+        <li class="{{ $navPath === '' ? 'active' : '' }}"><a href="{{ locale_url('/') }}">{{ __('site.home') }}</a></li>
         @foreach($topMenu as $val)
             @php $subs = $menu->where('parent', $val->id); $act = $isActive($val->slug) || $subs->contains(fn($s) => $isActive($s->slug)); @endphp
-            <li class="{{ $act ? 'active' : '' }}">
-                <a {{ menu_link_attrs($val->slug) }}>{{ $val->name }}</a>
+            <li class="{{ $subs->count() > 0 ? 'has-sub' : '' }} {{ $act ? 'active open' : '' }}">
                 @if($subs->count() > 0)
+                    <div class="gh-drawer-row">
+                        <a {{ menu_link_attrs($val->slug) }}>{{ $val->name }}</a>
+                        <button type="button" class="gh-drawer-sub-toggle" aria-label="Toggle submenu" aria-expanded="{{ $act ? 'true' : 'false' }}">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                    </div>
                     <ul class="gh-drawer-sub">
                         @foreach($subs as $sub)
-                            <li><a {{ menu_link_attrs($sub->slug) }}>{{ $sub->name }}</a></li>
+                            <li class="{{ $isActive($sub->slug) ? 'active' : '' }}"><a {{ menu_link_attrs($sub->slug) }}>{{ $sub->name }}</a></li>
                         @endforeach
                     </ul>
+                @else
+                    <a {{ menu_link_attrs($val->slug) }}>{{ $val->name }}</a>
                 @endif
             </li>
         @endforeach
     </ul>
     @if($hotlineClean)
-        <a href="tel:{{ $hotlineClean }}" class="gh-btn gh-btn-gold w-100 mt-auto">{{ $hotlineFmt }}</a>
+        <a href="tel:{{ $hotlineClean }}" class="gh-drawer-hotline mt-auto">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>{{ $hotlineFmt }}</span>
+        </a>
     @endif
 </aside>

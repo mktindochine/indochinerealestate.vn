@@ -48,6 +48,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('categories', CategoryController::class)->except(['show']);
         Route::resource('menus', MenuController::class)->except(['show']);
         Route::resource('sliders', SliderController::class)->except(['show']);
+        Route::get('posts/map', [PostController::class, 'map'])->name('posts.map');
+        Route::post('posts/{post}/coordinates', [PostController::class, 'updateCoordinates'])->name('posts.coordinates');
         Route::get('posts/search-projects', [PostController::class, 'searchProjects'])->name('posts.search-projects');
         Route::post('posts/quick-create', [PostController::class, 'quickCreate'])->name('posts.quick-create');
         Route::post('upload-image', [PostController::class, 'uploadEditorImage'])->name('upload-image');

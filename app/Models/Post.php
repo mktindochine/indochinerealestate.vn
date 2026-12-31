@@ -18,6 +18,8 @@ class Post extends Model implements TranslatableContract
         'sort_by',
         'status',
         'category_id',
+        'lat',
+        'lng',
     ];
 
     public $timestamps = true;
