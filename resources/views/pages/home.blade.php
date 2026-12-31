@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
-<link href="assets/css/home-gh.css?v=17" rel="stylesheet">
+<link href="assets/css/home-gh.css?v=18" rel="stylesheet">
 @endsection
 
 @php
@@ -308,9 +308,8 @@
                 <div class="gh-search-row">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                     <input type="text" class="gh-search-input" id="ghSearchInput" placeholder="Gõ tên dự án hoặc tỉnh thành...">
+                    <select class="gh-filter-select gh-prov-select" id="ghProvSelect" aria-label="Tỉnh thành"></select>
                 </div>
-
-                <div class="gh-prov-pills" id="ghProvPills"></div>
 
                 <div class="gh-filter-bar">
                     <div class="gh-filter-count" id="ghFilterCount">{{ $regionCounts['all'] }} dự án</div>
@@ -759,7 +758,7 @@
 
     const regionTabs = Array.from(document.querySelectorAll('.gh-region-tab'));
     const mapPins = Array.from(document.querySelectorAll('.gh-map-pin'));
-    const provPillsEl = document.getElementById('ghProvPills');
+    const provSelectEl = document.getElementById('ghProvSelect');
     const gridEl = document.getElementById('ghProjGrid');
     const countEl = document.getElementById('ghFilterCount');
     const loadMoreBtn = document.getElementById('ghLoadMore');
@@ -772,20 +771,21 @@
     }
 
     function renderProvinces() {
-        if (!provPillsEl) return;
+        if (!provSelectEl) return;
         const list = state.region === 'all'
             ? provincesData
             : provincesData.filter(p => p.region === state.region);
-        provPillsEl.innerHTML = list.map(p =>
-            `<button type="button" class="gh-prov-pill ${state.provId === p.id ? 'active' : ''}" data-prov="${p.id}">${esc(p.name)} <span>${p.count}</span></button>`
+        provSelectEl.innerHTML = '<option value="0">Tất cả tỉnh thành</option>' + list.map(p =>
+            `<option value="${p.id}" ${state.provId === p.id ? 'selected' : ''}>${esc(p.name)} (${p.count})</option>`
         ).join('');
-        provPillsEl.querySelectorAll('.gh-prov-pill').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const pid = parseInt(btn.dataset.prov, 10);
-                state.provId = state.provId === pid ? 0 : pid;
-                state.limit = 6;
-                renderExplorer();
-            });
+        if (!list.some(p => p.id === state.provId)) { state.provId = 0; provSelectEl.value = '0'; }
+    }
+
+    if (provSelectEl) {
+        provSelectEl.addEventListener('change', () => {
+            state.provId = parseInt(provSelectEl.value, 10) || 0;
+            state.limit = 6;
+            renderExplorer();
         });
     }
 

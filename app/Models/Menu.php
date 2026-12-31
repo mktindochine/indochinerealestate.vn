@@ -74,6 +74,27 @@ class Menu extends Model implements TranslatableContract
         return new Collection(array_merge($items, $children));
     }
 
+    /**
+     * Adds the "Bất động sản 2026" page (public/tong-ket-bat-dong-san-2026) under "Tin tức".
+     */
+    public static function withNewsPages(Collection $menu): Collection
+    {
+        $news = $menu->first(fn ($m) => optional($m->translate('vi'))->slug === 'tin-tuc');
+        if (! $news || $menu->contains(fn ($m) => $m->id === -4)) {
+            return $menu;
+        }
+
+        $item = self::staticItem(-4, $news->id, [
+            'vi' => ['Bất động sản 2026', 'bat-dong-san-2026'],
+            'en' => ['Real Estate 2026', 'bat-dong-san-2026'],
+            'zh' => ['2026房地产', 'bat-dong-san-2026'],
+            'ko' => ['부동산 2026', 'bat-dong-san-2026'],
+            'ja' => ['不動産2026', 'bat-dong-san-2026'],
+        ]);
+
+        return new Collection(array_merge($menu->values()->all(), [$item]));
+    }
+
     private static function staticItem(int $id, int $parent, array $translations): self
     {
         $item = new self();

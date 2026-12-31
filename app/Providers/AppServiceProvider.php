@@ -49,10 +49,10 @@ class AppServiceProvider extends ServiceProvider
 
         View::composer(['layout.*', 'pages.*'], function ($view) use ($setting) {
             $resolvedSetting = $setting ?: Setting::with('translations')->find(1);
-            $menu = Menu::withProjects3d(
+            $menu = Menu::withNewsPages(Menu::withProjects3d(
                 Menu::with('translations')->orderBy('view', 'asc')->get(),
                 app(\App\Services\SsoAuthService::class)->isStaffSignedIn()
-            );
+            ));
 
             $view->with([
                 'setting' => $resolvedSetting,
